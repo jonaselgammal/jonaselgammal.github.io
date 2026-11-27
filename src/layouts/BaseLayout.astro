@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
+  image?: string | null;
   schema?: Record<string, unknown>;
   type?: 'website' | 'article' | 'profile';
   robots?: string;
@@ -21,7 +21,7 @@ const {
   robots = 'index, follow, max-image-preview:large, max-snippet:-1',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const socialImage = new URL(image, Astro.site);
+const socialImage = image ? new URL(image, Astro.site) : null;
 const german=Astro.url.pathname.startsWith('/de/');
 const englishPath=german?Astro.url.pathname.replace(/^\/de/,''):Astro.url.pathname;
 const translated=['/','/projects/','/resume/'].includes(englishPath);
@@ -44,12 +44,11 @@ const translated=['/','/projects/','/resume/'].includes(englishPath);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content="Jonas El Gammal — technical founder and researcher" />
-    <meta name="twitter:card" content="summary_large_image" />
+    {socialImage && <><meta property="og:image" content={socialImage} /><meta property="og:image:alt" content="Jonas El Gammal — technical founder and researcher" /></>}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={socialImage} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
     <title>{title}</title>
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
