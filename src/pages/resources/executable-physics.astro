@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExecutablePhysicsNote from '../../components/ExecutablePhysicsNote.astro';
+// Enable after installing https://github.com/apps/giscus for this repository.
+const embeddedDiscussion = import.meta.env.PUBLIC_GISCUS_ENABLED === 'true';
+const discussion='https://github.com/jonaselgammal/jonaselgammal.github.io/discussions/1';
+---
+<BaseLayout title="Mathematics is dead... Let’s kill physics! — Jonas El Gammal" description="A note by Jonas El Gammal, with its technical companion and an open discussion.">
+  <header class="page-head"><div class="shell"><a href="/resources/">Resources</a><h1>Mathematics is dead... Let’s kill physics!</h1><p>Jonas El Gammal · November 2026</p></div></header>
+  <article class="shell note">
+    <nav class="documents" aria-label="Documents"><a href="/assets/files/executable-physics-note.pdf">Read the note · PDF</a><a href="/assets/files/executable-physics-technical.pdf">Technical companion · PDF</a><a href="#discussion">Discussion</a></nav>
+    <ExecutablePhysicsNote />
+    <section id="discussion" aria-labelledby="discussion-heading"><h2 id="discussion-heading">Discussion</h2><p><a href={discussion}>Join the discussion on GitHub</a> · A GitHub account is required to comment.</p>
+      {embeddedDiscussion && <script is:inline src="https://giscus.app/client.js" data-repo="jonaselgammal/jonaselgammal.github.io" data-repo-id="R_kgDOOaqaJg" data-category="Announcements" data-category-id="DIC_kwDOOaqaJs4DMGgA" data-mapping="number" data-term="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>}
+      <noscript><p>Comments can be read and posted directly on <a href={discussion}>GitHub</a>.</p></noscript>
+    </section>
+  </article>
+</BaseLayout>
+<style>.page-head h1{max-width:850px}.note{padding-top:1.5rem}.documents{display:flex;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.5rem;font-size:.95rem}#discussion{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.5rem;scroll-margin-top:1rem}#discussion h2{font-size:1.6rem;font-weight:500}#discussion p{font-size:.95rem;line-height:1.6;color:var(--ink-soft)}@media(max-width:600px){.documents{flex-direction:column;gap:.8rem}}</style>
