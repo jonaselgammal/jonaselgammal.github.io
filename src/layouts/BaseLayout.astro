@@ -13,8 +13,8 @@ interface Props {
 }
 
 const {
-  title = 'Jonas El Gammal — Cosmology, Bayesian Inference & Scientific ML',
-  description = 'Cosmologist and scientific machine-learning researcher developing accelerated Bayesian inference and gravitational-wave analysis tools.',
+  title = 'Jonas El Gammal — Bright Interface, Research & Scientific Software',
+  description = 'Co-founder and CTO of Bright Interface GmbH and postdoctoral researcher in Bayesian inference, scientific machine learning and gravitational-wave cosmology.',
   image = '/assets/img/me.jpg',
   schema,
   type = 'website',
@@ -22,26 +22,30 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
+const german=Astro.url.pathname.startsWith('/de/');
+const englishPath=german?Astro.url.pathname.replace(/^\/de/,''):Astro.url.pathname;
+const translated=['/','/projects/','/resume/'].includes(englishPath);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={german?'de':'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {translated && <><link rel="alternate" hreflang="en" href={new URL(englishPath,Astro.site)}/><link rel="alternate" hreflang="de" href={new URL(`/de${englishPath}`,Astro.site)}/><link rel="alternate" hreflang="x-default" href={new URL(englishPath,Astro.site)}/></>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="author" content="Jonas El Gammal" />
     <meta name="google-site-verification" content="rwl89uYZJuYcSV00Tocb0Nzv1UXAsohAxXcLYirP8Mk" />
     <meta name="robots" content={robots} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Jonas El Gammal" />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content={german?'de_DE':'en_GB'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content="Jonas El Gammal — quantitative researcher and scientific software developer" />
+    <meta property="og:image:alt" content="Jonas El Gammal — technical founder and researcher" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

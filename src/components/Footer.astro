@@ -1,15 +1,5 @@
-<footer class="footer">
-  <div class="shell footer__grid">
-    <div><span class="eyebrow">Jonas El Gammal</span><p>Technology leadership, healthcare software, quantitative research, scientific machine learning, and open-source software.</p></div>
-    <div><a href="https://github.com/jonaselgammal">GitHub</a><a href="https://orcid.org/0009-0005-4833-4266">ORCID</a><a href="https://inspirehep.net/authors/2902073">INSPIRE</a><a href="https://www.linkedin.com/in/jelgammal/">LinkedIn</a><a href="/assets/files/Jonas_El_Gammal_industry_resume.pdf">Concise résumé</a></div>
-    <div><p>Co-founder, Managing Director & CTO<br/>Bright Interface GmbH<br/><br/>Postdoctoral researcher<br/>KBFI/NICPB · Tallinn</p></div>
-  </div>
-</footer>
-<style>
-  .footer{background:var(--night);color:var(--cream);margin-top:5rem;padding:3rem 0}
-  .footer__grid{display:grid;gap:3rem;grid-template-columns:1.5fr .6fr .8fr}
-  p{color:rgba(244,241,234,.62);line-height:1.7;max-width:460px}
-  a{display:block;font-family:var(--mono);font-size:.72rem;margin-bottom:.65rem;text-decoration:none;text-transform:uppercase}
-  a:hover{color:var(--signal-soft)}
-  @media(max-width:650px){.footer__grid{grid-template-columns:1fr}}
-</style>
+---
+const cv=Astro.url.pathname.startsWith('/de/')?'/de/resume/':'/resume/';
+---
+<footer class="shell"><span>Jonas El Gammal</span><nav aria-label="Contact"><a href="mailto:jonas.el.gammal@kbfi.ee">Email</a><a href="https://github.com/jonaselgammal">GitHub</a><a href="https://www.linkedin.com/in/jelgammal/">LinkedIn</a><a href={cv}>CV</a></nav></footer>
+<style>footer{margin-top:4rem;padding-block:2rem;display:flex;justify-content:space-between;gap:2rem;border-top:1px solid var(--line);font-size:.875rem}nav{display:flex;gap:1.5rem;flex-wrap:wrap}a{text-decoration:none}a:hover{text-decoration:underline}@media(max-width:550px){footer{flex-direction:column;gap:1rem}}</style>

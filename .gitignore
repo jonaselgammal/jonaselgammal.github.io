@@ -1,55 +1,41 @@
-*.sty
-*.app
-*.bst
-*.py
-!scripts/generate_cv.py
-!scripts/generate_lab_data.py
-*.mw
-*.ppt
-*.pptx
-*.xml
-!sitemap.xml
-*.bcf
-*.bib
-.DS_Store
-*.html
-!_includes/structured-data.html
-figures/
-**/figures/
-_site*
-Gemfile*
-
-# Ignore all Ruby files and related artifacts
-*.rb
-*.gem
-*.rbc
-*.ruby-version
-*.ruby-gemset
-*.ru
-*.rake
-*.gemspec
-*.lock
-!package-lock.json
-/vendor/bundle/
-/.bundle/
+# Dependencies and build output
 /node_modules/
 /.astro/
 /dist/
 
-# Ignore LaTeX source files (but keep PDFs)
-*.tex
+# OS / editor
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Local scratch
+/tmp/
+/backups/
+
+# LaTeX build artefacts (CV sources in documents/cv are tracked; PDFs are copied to assets/files)
 *.aux
 *.log
 *.toc
 *.out
 *.bbl
 *.blg
-*.lof
-*.lot
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-*.nav
-*.snm
-*.vrb
-*.xdv
+documents/cv/*/main.pdf
+
+# Thesis / lecture-note sources inside assets are not published (only PDFs are)
+/assets/**/*.tex
+/assets/**/*.sty
+/assets/**/*.bst
+/assets/**/*.bib
+/assets/**/*.bcf
+/assets/**/*.ppt
+/assets/**/*.pptx
+/assets/**/*.xml
+/assets/**/*.py
+/assets/**/*.mw
+/assets/**/figures/
+/assets/**/*.app

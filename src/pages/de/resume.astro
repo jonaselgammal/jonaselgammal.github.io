@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const experience=[
+  {logo:'/assets/icons/bright-interface-mark.svg',org:'Bright Interface GmbH',url:'/de/projects/#bright-interface',role:'Mitgründer, Geschäftsführer & CTO',years:'2026–heute',text:'Produkt- und Technologiestrategie für eine integrierte Softwareplattform mit Datenintegration, Workflow-Automatisierung, Betriebsanalysen und angewandter KI für Arztpraxen in Deutschland.'},
+  {logo:'/assets/icons/kbfi.svg',org:'KBFI / NICPB',url:'https://kbfi.ee/en/',role:'Postdoktorand',years:'2026–heute',text:'Gefördert durch das KOHTO44-Postdoc-Stipendium. Forschung zu skalierbarer bayesscher Inferenz und wissenschaftlichem maschinellem Lernen für die Gravitationswellen-Kosmologie: Ersatzmodelle für hochdimensionale Posteriors, beschleunigte Auswertungen von Pulsar-Timing-Arrays und die Interpretation modellunabhängiger LISA-Rekonstruktionen.'},
+  {logo:'/assets/icons/insubria.png',org:'Universität Insubria',url:'https://www.uninsubria.eu',role:'Postdoktorand',years:'2025–2026',text:'Entwicklung GPU-beschleunigter Software zur statistischen Auswertung von Pulsarbeobachtungen in der EPTA-Kollaboration.'},
+  {logo:'/assets/icons/cern.png',org:'CERN',url:'https://theory.cern/',role:'Gastwissenschaftler',years:'2024',text:'Entwicklung und Validierung statistischer Software zur Rekonstruktion schwacher Signale in simulierten LISA-Daten.'},
+];
+const publications=[
+  {year:'2026',title:'Are Pulsar Timing Array Measurements Sensitive to Gravitational Wave Non-Gaussianities?',venue:'Physical Review Letters 137, 221401',href:'https://arxiv.org/abs/2605.05157',arxiv:'2605.05157'},
+  {year:'2025',title:'Accelerating LISA inference with Gaussian processes',venue:'Physical Review D 112, 063010',href:'https://doi.org/10.1103/c66v-rl3w',arxiv:'2503.21871'},
+  {year:'2025',title:'Reconstructing primordial curvature perturbations via scalar-induced gravitational waves with LISA',venue:'JCAP 05 (2025) 062',href:'https://doi.org/10.1088/1475-7516/2025/05/062',arxiv:'2501.11320'},
+  {year:'2023',title:'Parallelized Acquisition for Active Learning using Monte Carlo Sampling',venue:'Preprint',href:'https://arxiv.org/abs/2305.19267',arxiv:'2305.19267'},
+  {year:'2023',title:'Fast and robust Bayesian inference using Gaussian processes with GPry',venue:'JCAP 10 (2023) 021',href:'https://doi.org/10.1088/1475-7516/2023/10/021',arxiv:'2211.02045'},
+];
+const schema={
+  '@context':'https://schema.org',
+  '@graph':[
+    {
+      '@type':'ProfilePage',
+      '@id':'https://jonaselgammal.github.io/de/resume/#page',
+      url:'https://jonaselgammal.github.io/de/resume/',
+      name:'Industry and academic CVs — Jonas El Gammal',
+      mainEntity:{'@id':'https://jonaselgammal.github.io/#jonas-el-gammal'},
+      hasPart:[
+        {'@id':'https://jonaselgammal.github.io/assets/files/Jonas_El_Gammal_industry_resume.pdf#document'},
+        {'@id':'https://jonaselgammal.github.io/assets/files/CV_jonas_el_gammal.pdf#document'},
+      ],
+    },
+    {
+      '@type':'DigitalDocument',
+      '@id':'https://jonaselgammal.github.io/assets/files/Jonas_El_Gammal_industry_resume.pdf#document',
+      name:'Jonas El Gammal — Industry CV',
+      url:'https://jonaselgammal.github.io/assets/files/Jonas_El_Gammal_industry_resume.pdf',
+      encodingFormat:'application/pdf',
+      author:{'@id':'https://jonaselgammal.github.io/#jonas-el-gammal'},
+      about:['Technology leadership','Healthcare software','Quantitative research','Machine learning','AI agents','Data science','Scientific software engineering','Bayesian inference'],
+      keywords:'CTO, managing director, co-founder, technology leadership, healthcare software, data integration, workflow automation, applied AI, quantitative research, machine learning, AI agents, data science, scientific software engineering, Python, JAX, Bayesian inference',
+    },
+    {
+      '@type':'DigitalDocument',
+      '@id':'https://jonaselgammal.github.io/assets/files/CV_jonas_el_gammal.pdf#document',
+      name:'Jonas El Gammal — Academic curriculum vitae',
+      url:'https://jonaselgammal.github.io/assets/files/CV_jonas_el_gammal.pdf',
+      encodingFormat:'application/pdf',
+      author:{'@id':'https://jonaselgammal.github.io/#jonas-el-gammal'},
+      about:['Cosmology','Gravitational-wave astronomy','Scientific machine learning','Bayesian inference','Computational statistics'],
+      keywords:'academic CV, cosmology, gravitational waves, scientific machine learning, Bayesian inference, Gaussian processes, active learning, JAX, publications',
+    },
+  ],
+};
+---
+<BaseLayout title="Lebenslauf — Jonas El Gammal" description="Lebenslauf und Erfahrung von Jonas El Gammal: Bright Interface, Softwareentwicklung, Machine Learning und Forschung. Industry CV und Academic CV als PDF." schema={schema} type="profile">
+  <header class="page-head">
+    <div class="shell">
+      <span class="eyebrow">Erfahrung und Qualifikationen</span>
+      <h1>Lebenslauf</h1>
+      <div class="document-grid" aria-label="CVs herunterladen">
+        <article class="document-card">
+          <span class="document-card__label">Industrie · eine Seite · Englisch</span>
+          <h2>Industry CV</h2>
+          <p>Beruflicher Werdegang und Erfahrung in Softwareentwicklung, Data Science, Machine Learning und technischer Leitung.</p>
+          <a class="button button--solid" href="/assets/files/Jonas_El_Gammal_industry_resume.pdf" download>CV herunterladen · PDF (EN)</a>
+        </article>
+        <article class="document-card">
+          <span class="document-card__label">Wissenschaft · zwei Seiten · Englisch</span>
+          <h2>Academic curriculum vitae</h2>
+          <p>Forschungstätigkeiten, Ausbildung, Lehre, Publikationen, aktuelle Projekte, Methoden und Open-Source-Software.</p>
+          <a class="button button--solid" href="/assets/files/CV_jonas_el_gammal.pdf" download>Akademischen CV herunterladen · PDF (EN)</a>
+        </article>
+      </div>
+    </div>
+  </header>
+  <div class="shell cv">
+    <aside><img src="/assets/img/me.jpg" alt="Jonas El Gammal"/><h2>Jonas El Gammal</h2><p>Tallinn, Estland</p><a href="mailto:jonas.el.gammal@kbfi.ee">Email</a><a href="https://orcid.org/0009-0005-4833-4266">ORCID</a><a href="https://inspirehep.net/authors/2902073">INSPIRE-HEP</a><a href="https://github.com/jonaselgammal">GitHub</a><a href="https://www.linkedin.com/in/jelgammal/">LinkedIn</a></aside>
+    <div class="cv__main">
+      <section><span class="eyebrow">Berufserfahrung</span>{experience.map(x=><article class="entry"><a class="logo" href={x.url}><img src={x.logo} alt={`${x.org} logo`}/></a><div><h3>{x.role}</h3><a href={x.url}>{x.org}</a><p>{x.text}</p></div><time>{x.years}</time></article>)}</section>
+      <section><span class="eyebrow">Ausbildung</span><article class="entry"><a class="logo" href="https://www.uis.no/en"><img src="/assets/icons/uis.png" alt="Universität Stavanger logo"/></a><div><h3>Promotion in Physik</h3><a href="https://www.uis.no/en">Universität Stavanger</a><p>Entwicklung statistischer Analysemethoden für LISA: schnellere Bayesian Inference mit Gaussian Processes und Methoden, um aus Gravitationswellensignalen auf die Physik des frühen Universums zu schließen. Dissertation: <a href="/assets/files/phd_thesis/main.pdf"><em>Cutting Edge Data Analysis for Gravitational Wave Detection with LISA</em></a>. Betreuer: Germano Nardini und Anders Tranberg.</p></div><time>2021–2025</time></article><article class="entry"><a class="logo" href="https://www.rwth-aachen.de"><img src="/assets/icons/rwth_small.png" alt="RWTH Aachen logo"/></a><div><h3>Bachelor und Master in Physik</h3><a href="https://www.rwth-aachen.de">RWTH Aachen</a><p>Schwerpunkt Astroteilchenphysik und Kosmologie. In der Masterarbeit habe ich untersucht, wie Gaussian Processes aufwendige statistische Berechnungen beschleunigen können. Master: Note 1,3 (ca. 3,7/4,0 GPA); Bachelor: Note 1,7 (ca. 3,3/4,0 GPA).</p></div><time>2015–2020</time></article><article class="entry"><a class="logo" href="https://phelma.grenoble-inp.fr/en"><img src="/assets/icons/phelma.png" alt="Logo Grenoble INP – Phelma"/></a><div><h3>Erasmus-Austausch</h3><a href="https://phelma.grenoble-inp.fr/en">Grenoble INP – Phelma</a><p>Austausch während des Masters mit Schwerpunkt Kerntechnik.</p></div><time>2019–2020</time></article></section><section><span class="eyebrow">Förderung</span><article class="entry"><a class="logo" href="https://kbfi.ee/en/"><img src="/assets/icons/kbfi.svg" alt="KBFI-Logo"/></a><div><h3>KOHTO44-Postdoc-Stipendium</h3><a href="https://kbfi.ee/en/">KBFI / NICPB, Tallinn</a><p>Finanziert meine Forschung als Postdoktorand am KBFI / NICPB.</p></div><time>2026–heute</time></article></section>
+      <section><span class="eyebrow">Ausgewählte Publikationen (Englisch)</span>{publications.map(p=><article class="publication"><time>{p.year}</time><div><a href={p.href}>{p.title}</a><span>{p.venue} · <a href={`https://arxiv.org/abs/${p.arxiv}`}>arXiv:{p.arxiv}</a></span></div></article>)}</section>
+      <section class="teaching"><span class="eyebrow">Lehre</span><p><strong>Numerical Methods</strong> und <strong>Electromagnetism &amp; Special Relativity</strong> — eigenständig gehaltene Bachelorkurse an der Universität Stavanger (2023–2024).</p><p><strong>Tutor</strong> an der RWTH Aachen (2017–2019): Optik, Quantenphysik, Kernphysik, Datenverarbeitung und Statistik.</p><p><a href="/teaching/">Kurse und Skripte (Englisch) →</a></p></section><section><span class="eyebrow">Kollaborationen & Gutachtertätigkeit</span><p class="skills">LISA-Konsortium: LISA Cosmology Working Group und Data Distributed Processing Centre · European Pulsar Timing Array (2025–2026) · Gutachter für JCAP</p></section><section><span class="eyebrow">Methoden & Technologien</span><p class="skills">Bayesian inference · MCMC and nested sampling · Gaussian processes · active learning · uncertainty quantification · differentiable programming · numerical optimisation · stochastic simulation · time-series analysis · gravitational-wave data analysis · LLM agents and agent loops · on-premise LLM serving · PII de-identification · Python · JAX · NumPy · SciPy · scikit-learn · PyTorch · TensorFlow · C++ · FastAPI · REST APIs · SQL · Svelte · Docker · Keycloak/OIDC · FHIR/GDT · Git · Linux · CI/CD · SLURM · HPC and GPU computing</p></section>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  .document-grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.5rem;max-width:920px}.document-card{background:color-mix(in srgb,var(--paper) 74%,white);border:1px solid var(--line);display:flex;flex-direction:column;padding:1.25rem}.document-card__label{color:var(--signal);font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase}.document-card h2{font-family:var(--serif);font-size:1.35rem;font-weight:400;margin:.45rem 0}.document-card p{color:var(--ink-soft);font-size:.86rem;line-height:1.55;margin:0 0 1rem}.document-card .button{align-self:flex-start;margin-top:auto}.cv{display:grid;gap:clamp(2.5rem,5vw,5rem);grid-template-columns:220px 1fr;padding-top:2.75rem}.cv aside img{aspect-ratio:4/3;object-fit:cover;width:100%}.cv aside h2{font-family:var(--serif);font-size:1.7rem;font-weight:400;margin-bottom:.2rem}.cv aside p{color:var(--ink-soft)}.cv aside a{display:block;font-family:var(--mono);font-size:.66rem;margin:.55rem 0;text-transform:uppercase}.cv__main section{border-top:1px solid var(--line);padding:1.2rem 0 2.25rem}.entry{align-items:start;border-bottom:1px solid var(--line);display:grid;gap:1.1rem;grid-template-columns:52px 1fr auto;padding:1.15rem 0}.logo{align-items:center;background:white;border:1px solid var(--line);display:flex;height:46px;justify-content:center;padding:7px}.logo img{max-height:100%;object-fit:contain}.entry h3{font-family:var(--serif);font-size:1.45rem;font-weight:400;margin:0 0 .15rem}.entry div>a{font-size:.78rem}.entry p,.skills{color:var(--ink-soft);font-size:.92rem;line-height:1.6}.entry time,.publication time{font-family:var(--mono);font-size:.65rem}.publication{display:grid;gap:1rem;grid-template-columns:60px 1fr;padding:.8rem 0}.publication span{color:var(--ink-soft);display:block;font-size:.8rem;margin-top:.2rem}.teaching p{color:var(--ink-soft);font-size:.92rem;line-height:1.6;margin:.8rem 0}.teaching strong{color:var(--ink);font-weight:500}.skills{font-size:.94rem}@media(max-width:700px){.document-grid,.cv{grid-template-columns:1fr}.cv aside{max-width:220px}.entry{grid-template-columns:45px 1fr}.entry time{grid-column:2}}
+</style>

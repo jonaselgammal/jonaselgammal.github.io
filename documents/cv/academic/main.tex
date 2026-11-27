@@ -1,0 +1,103 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=18mm]{geometry}
+\usepackage{enumitem,titlesec,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[{\vspace{2pt}\titlerule[0.3pt]}]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\setlist[itemize]{leftmargin=14pt,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\footnotesize Updated November 2026}
+\newcommand{\role}[2]{\par\addvspace{4pt}\textbf{#1}\hfill{\small #2}\par}
+\newcommand{\contact}{\begingroup\small
+\textbf{Email}\quad\href{mailto:jonas.el.gammal@kbfi.ee}{jonas.el.gammal@kbfi.ee}\hfill Tallinn, Estonia\\[3pt]
+\textbf{Web}\quad\href{https://jonaselgammal.github.io}{jonaselgammal.github.io}\\[3pt]
+\textbf{Profiles}\quad\href{https://github.com/jonaselgammal}{GitHub}\enspace|\enspace\href{https://orcid.org/0009-0005-4833-4266}{ORCID}\enspace|\enspace\href{https://www.linkedin.com/in/jelgammal/}{LinkedIn}\par\endgroup}
+\hypersetup{pdftitle={Jonas El Gammal - Academic CV},pdfauthor={Jonas Elias El Gammal},pdfkeywords={Bayesian inference, scientific machine learning, cosmology, gravitational waves, JAX, publications}}
+\fancyfoot[L]{\footnotesize Jonas El Gammal \quad \thepage}
+\begin{document}
+\raggedright
+\setlength{\emergencystretch}{2em}
+{\LARGE\bfseries Jonas Elias El Gammal}\\[5pt]
+Cosmology | Scientific machine learning | Scientific software\\[7pt]
+\contact
+\section{Profile}
+Postdoctoral researcher developing statistical and computational methods for cosmology and gravitational-wave astronomy. My work combines Bayesian inference, Gaussian processes and active learning to make expensive physical models practical for data analysis. I develop scientific software for LISA and pulsar timing arrays, with particular interests in reconstructing primordial signals, quantifying uncertainty and validating inference methods. Alongside my research, I co-founded Bright Interface GmbH and lead its technical development.
+\section{Professional and research experience}
+\role{Bright Interface GmbH}{2026--present}
+Co-founder, Managing Director \& CTO. Lead product and technology strategy, system architecture, software quality, data integration, automation and applied AI.
+\role{KBFI / NICPB, Tallinn}{2026--present}
+Postdoctoral Researcher (KOHTO44 grant). Scalable Bayesian inference and scientific machine learning for gravitational-wave cosmology: high-dimensional surrogate inference, accelerated pulsar-timing-array analyses and interpretation of model-independent LISA reconstructions.
+\role{University of Insubria}{2025--2026}
+Postdoctoral Researcher. Developed GPU-accelerated and differentiable pulsar-timing-array inference with JAX in the EPTA collaboration.
+\role{CERN}{2024}
+Visiting Researcher. Developed a LISA analysis pipeline for scalar-induced gravitational waves.
+\section{Grants}
+\textbf{KOHTO44 postdoctoral grant}, funding my research at KBFI / NICPB, Tallinn \hfill{\small 2026--present}
+\section{Education}
+\role{PhD in Physics, University of Stavanger}{2021--2025}
+Thesis: \textit{Cutting Edge Data Analysis for Gravitational Wave Detection with LISA}, on Gaussian-process-accelerated Bayesian inference and reconstruction of primordial curvature perturbations from scalar-induced gravitational waves. Supervisors: Germano Nardini, Anders Tranberg.
+\role{Erasmus Exchange, Grenoble INP, PHELMA}{2019--2020}
+Specialisation in nuclear engineering.
+\role{MSc in Physics, RWTH Aachen University}{2018--2020}
+Specialisation in astroparticle physics and cosmology. Grade 1.3 (approximate GPA equivalent: 3.7/4.0). Thesis: \textit{Accelerating Bayesian Inference of Expensive Likelihoods with Gaussian Processes}.
+\role{BSc in Physics, RWTH Aachen University}{2015--2018}
+Grade 1.7 (approximate GPA equivalent: 3.3/4.0).
+\section{Teaching}
+\textbf{Numerical Methods}, University of Stavanger (2023, 2024). Full bachelor-level course: Python, numerical differentiation and integration, ODEs and PDEs.
+
+\textbf{Electromagnetism and Special Relativity}, University of Stavanger (2023). Full bachelor-level course.
+
+\textbf{Teaching assistant}, RWTH Aachen University (2017--2019): optics, quantum physics, nuclear physics, data processing and statistics.
+\newpage
+{\Large\bfseries Jonas Elias El Gammal}\hfill Academic CV
+\section{Publications}
+\begin{enumerate}[leftmargin=18pt,itemsep=10pt]
+\item C. Cecchini, J. El Gammal, G. Franciolini and M. Pieroni.\\
+\href{https://arxiv.org/abs/2605.05157}{Are Pulsar Timing Array Measurements Sensitive to Gravitational Wave Non-Gaussianities?}\\
+\textit{Physical Review Letters} \textbf{137}, 221401 (2026). arXiv:2605.05157.
+\item J. El Gammal, R. Buscicchio, G. Nardini and J. Torrado.\\
+\href{https://doi.org/10.1103/c66v-rl3w}{Accelerating LISA inference with Gaussian processes}.\\
+\textit{Physical Review D} \textbf{112}, 063010 (2025).
+\item J. El Gammal et al. (LISA Cosmology Working Group).\\
+\href{https://doi.org/10.1088/1475-7516/2025/05/062}{Reconstructing primordial curvature perturbations via scalar-induced gravitational waves with LISA}. \textit{JCAP} \textbf{05}, 062 (2025).
+\item J. Torrado, N. Schoeneberg and J. El Gammal.\\
+\href{https://arxiv.org/abs/2305.19267}{Parallelized Acquisition for Active Learning using Monte Carlo Sampling}. arXiv:2305.19267 (2023).
+\item J. El Gammal, N. Schoeneberg, J. Torrado and C. Fidler.\\
+\href{https://doi.org/10.1088/1475-7516/2023/10/021}{Fast and robust Bayesian inference using Gaussian processes with GPry}.\\
+\textit{JCAP} \textbf{10}, 021 (2023).
+\end{enumerate}
+\section{Current research and development}
+\begin{itemize}
+\item Scaling Gaussian-process surrogate inference to high-dimensional posteriors, using gradient-based (NUTS) sampling in the acquisition step, with numerical validation and reproducible benchmarks.
+\item GPU-accelerated JAX likelihoods and reversible-jump MCMC for pulsar-timing-array searches for individual supermassive black-hole binaries (continuous gravitational waves).
+\item PROSECCO: testing physical models of stochastic gravitational-wave backgrounds directly against model-independent LISA reconstructions, by refitting differentiable surrogates of the reconstructed spectrum.
+\end{itemize}
+\section{Collaborations and service}
+Member of the LISA Consortium: LISA Cosmology Working Group (primordial-signal reconstruction) and Data Distributed Processing Centre (fiducial cosmological signals for LISA data challenges).\\[2pt]
+European Pulsar Timing Array (EPTA), 2025--2026.\\[2pt]
+Referee for the \textit{Journal of Cosmology and Astroparticle Physics} (JCAP).
+\section{Open-source software}
+\href{https://github.com/jonaselgammal/GPry}{\textbf{GPry}}: Gaussian-process surrogates and active learning for expensive Bayesian inference.
+
+\href{https://github.com/jonaselgammal/SIGWAY}{\textbf{SIGWAY}}: JAX framework for scalar-induced gravitational-wave simulation and inference.
+
+\href{https://github.com/jonaselgammal/fastropop}{\textbf{fastropop}}: JAX-backed simulations of supermassive black-hole binaries and their signals.
+
+\href{https://github.com/jonaselgammal/discoverysamplers}{\textbf{discoverysamplers}}: interfaces connecting Discovery PTA models to Bayesian inference backends.
+\section{Methods and technology}
+\textbf{Research:} Bayesian inference, MCMC and nested sampling, Gaussian processes, active learning, uncertainty quantification, differentiable programming, numerical optimisation, stochastic simulation and time-series analysis.
+
+\textbf{Software:} Python, JAX, NumPy, SciPy, scikit-learn, PyTorch, TensorFlow, C++, Git, Docker, Linux, SLURM, HPC/GPU computing, CI/CD, testing and documentation.
+\section{Languages}
+German: native \quad English: near-native \quad French: B2/C1
+\end{document}
+

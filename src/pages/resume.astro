@@ -2,11 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 const experience=[
   {logo:'/assets/icons/bright-interface-mark.svg',org:'Bright Interface GmbH',url:'/projects/#bright-interface',role:'Co-founder, Managing Director & CTO',years:'2026–present',text:'Lead product and technical strategy for an integrated healthcare-software platform spanning data integration, workflow automation, operational analytics, and applied AI for medical practices in Germany.'},
-  {logo:'/assets/icons/kbfi.svg',org:'KBFI / NICPB',url:'https://kbfi.ee/en/',role:'Postdoctoral researcher',years:'2026–present',text:'Develop reusable statistical methods and production-quality research software for extracting reliable conclusions from complex, noisy data.'},
+  {logo:'/assets/icons/kbfi.svg',org:'KBFI / NICPB',url:'https://kbfi.ee/en/',role:'Postdoctoral researcher',years:'2026–present',text:'Funded by the KOHTO44 postdoctoral grant. Research on scalable Bayesian inference and scientific machine learning for gravitational-wave cosmology: surrogate-based inference for high-dimensional posteriors, accelerated pulsar-timing-array analyses, and interpreting model-independent LISA reconstructions.'},
   {logo:'/assets/icons/insubria.png',org:'University of Insubria',url:'https://www.uninsubria.eu',role:'Postdoctoral researcher',years:'2025–2026',text:'Built GPU-accelerated, differentiable inference software for large time-series datasets within the EPTA collaboration.'},
   {logo:'/assets/icons/cern.png',org:'CERN',url:'https://theory.cern/',role:'Visiting researcher',years:'2024',text:'Built and validated statistical software for reconstructing weak signals in simulated data for LISA.'},
 ];
-const publications=[['2026','Are PTA measurements sensitive to gravitational wave non-Gaussianities?','https://arxiv.org/abs/2605.05157'],['2025','Accelerating LISA inference with Gaussian processes','https://arxiv.org/abs/2503.21871'],['2025','Reconstructing Primordial Curvature Perturbations via Scalar-Induced GWs','https://arxiv.org/abs/2501.11320'],['2023','Parallelized Acquisition for Active Learning using Monte Carlo','https://arxiv.org/abs/2305.19267'],['2022','Fast and Robust Bayesian Inference using Gaussian Processes with GPry','https://arxiv.org/abs/2211.02045']];
+const publications=[
+  {year:'2026',title:'Are Pulsar Timing Array Measurements Sensitive to Gravitational Wave Non-Gaussianities?',venue:'Physical Review Letters 137, 221401',href:'https://arxiv.org/abs/2605.05157',arxiv:'2605.05157'},
+  {year:'2025',title:'Accelerating LISA inference with Gaussian processes',venue:'Physical Review D 112, 063010',href:'https://doi.org/10.1103/c66v-rl3w',arxiv:'2503.21871'},
+  {year:'2025',title:'Reconstructing primordial curvature perturbations via scalar-induced gravitational waves with LISA',venue:'JCAP 05 (2025) 062',href:'https://doi.org/10.1088/1475-7516/2025/05/062',arxiv:'2501.11320'},
+  {year:'2023',title:'Parallelized Acquisition for Active Learning using Monte Carlo Sampling',venue:'Preprint',href:'https://arxiv.org/abs/2305.19267',arxiv:'2305.19267'},
+  {year:'2023',title:'Fast and robust Bayesian inference using Gaussian processes with GPry',venue:'JCAP 10 (2023) 021',href:'https://doi.org/10.1088/1475-7516/2023/10/021',arxiv:'2211.02045'},
+];
 const schema={
   '@context':'https://schema.org',
   '@graph':[
@@ -14,7 +20,7 @@ const schema={
       '@type':'ProfilePage',
       '@id':'https://jonaselgammal.github.io/resume/#page',
       url:'https://jonaselgammal.github.io/resume/',
-      name:'Résumé and academic CV — Jonas El Gammal',
+      name:'Industry and academic CVs — Jonas El Gammal',
       mainEntity:{'@id':'https://jonaselgammal.github.io/#jonas-el-gammal'},
       hasPart:[
         {'@id':'https://jonaselgammal.github.io/assets/files/Jonas_El_Gammal_industry_resume.pdf#document'},
@@ -24,7 +30,7 @@ const schema={
     {
       '@type':'DigitalDocument',
       '@id':'https://jonaselgammal.github.io/assets/files/Jonas_El_Gammal_industry_resume.pdf#document',
-      name:'Jonas El Gammal — Industry résumé',
+      name:'Jonas El Gammal — Industry CV',
       url:'https://jonaselgammal.github.io/assets/files/Jonas_El_Gammal_industry_resume.pdf',
       encodingFormat:'application/pdf',
       author:{'@id':'https://jonaselgammal.github.io/#jonas-el-gammal'},
@@ -44,22 +50,22 @@ const schema={
   ],
 };
 ---
-<BaseLayout title="Résumé & Academic CV — Jonas El Gammal" description="Download Jonas El Gammal’s industry résumé or academic CV, and review his experience in technology leadership, healthcare software, quantitative research, scientific machine learning, AI systems, and scientific software." schema={schema} type="profile">
+<BaseLayout title="Industry & Academic CVs — Jonas El Gammal" description="Download Jonas El Gammal’s industry CV or academic CV, and review his experience in technology leadership, healthcare software, quantitative research, scientific machine learning, AI systems, and scientific software." schema={schema} type="profile">
   <header class="page-head">
     <div class="shell">
       <span class="eyebrow">Experience and qualifications</span>
-      <h1>Résumé & academic CV</h1>
-      <div class="document-grid" aria-label="Download résumé or academic CV">
+      <h1>Industry & academic CVs</h1>
+      <div class="document-grid" aria-label="Download industry CV or academic CV">
         <article class="document-card">
           <span class="document-card__label">Industry · one page</span>
-          <h2>Industry résumé</h2>
+          <h2>Industry CV</h2>
           <p>For technology leadership, quantitative research, machine learning, AI systems, data science, and software engineering roles.</p>
-          <a class="button button--solid" href="/assets/files/Jonas_El_Gammal_industry_resume.pdf" download>Download résumé · PDF</a>
+          <a class="button button--solid" href="/assets/files/Jonas_El_Gammal_industry_resume.pdf" download>Download industry CV · PDF</a>
         </article>
         <article class="document-card">
-          <span class="document-card__label">Academic · one page</span>
+          <span class="document-card__label">Academic · two pages</span>
           <h2>Academic curriculum vitae</h2>
-          <p>Research appointments, education, teaching, publications, current R&amp;D, methods, and open-source packages.</p>
+          <p>Research appointments, grants, education, teaching, publications, current research, collaborations, and open-source packages.</p>
           <a class="button button--solid" href="/assets/files/CV_jonas_el_gammal.pdf" download>Download academic CV · PDF</a>
         </article>
       </div>
@@ -69,12 +75,12 @@ const schema={
     <aside><img src="/assets/img/me.jpg" alt="Jonas El Gammal"/><h2>Jonas El Gammal</h2><p>Tallinn, Estonia</p><a href="mailto:jonas.el.gammal@kbfi.ee">Email</a><a href="https://orcid.org/0009-0005-4833-4266">ORCID</a><a href="https://inspirehep.net/authors/2902073">INSPIRE-HEP</a><a href="https://github.com/jonaselgammal">GitHub</a><a href="https://www.linkedin.com/in/jelgammal/">LinkedIn</a></aside>
     <div class="cv__main">
       <section><span class="eyebrow">Experience</span>{experience.map(x=><article class="entry"><a class="logo" href={x.url}><img src={x.logo} alt={`${x.org} logo`}/></a><div><h3>{x.role}</h3><a href={x.url}>{x.org}</a><p>{x.text}</p></div><time>{x.years}</time></article>)}</section>
-      <section><span class="eyebrow">Education</span><article class="entry"><a class="logo" href="https://www.uis.no/en"><img src="/assets/icons/uis.png" alt="University of Stavanger logo"/></a><div><h3>PhD in Physics</h3><a href="https://www.uis.no/en">University of Stavanger</a><p>Developed data-analysis methods for LISA, including Gaussian-process-accelerated Bayesian inference and reconstruction of primordial curvature perturbations from scalar-induced gravitational waves.</p></div><time>2021–2025</time></article><article class="entry"><a class="logo" href="https://www.rwth-aachen.de"><img src="/assets/icons/rwth_small.png" alt="RWTH Aachen logo"/></a><div><h3>BSc and MSc in Physics</h3><a href="https://www.rwth-aachen.de">RWTH Aachen University</a><p>Astroparticle physics and cosmology; Gaussian-process acceleration of expensive Bayesian inference. MSc grade 1.3 (approximately 3.7/4.0 GPA); BSc grade 1.7 (approximately 3.3/4.0 GPA).</p></div><time>2015–2020</time></article></section>
-      <section><span class="eyebrow">Selected publications</span>{publications.map(p=><article class="publication"><time>{p[0]}</time><a href={p[2]}>{p[1]}</a></article>)}</section>
-      <section><span class="eyebrow">Methods & technologies</span><p class="skills">Bayesian inference · probabilistic machine learning · Gaussian processes · active learning · uncertainty quantification · Monte Carlo methods · numerical optimisation · time-series analysis · AI agents and agent loops · Python · JAX · NumPy · SciPy · scikit-learn · PyTorch · TensorFlow · C++ · FastAPI · REST APIs · Docker · CI/CD · HPC and GPU computing · scientific software · gravitational-wave analysis · differentiable programming</p></section>
+      <section><span class="eyebrow">Education</span><article class="entry"><a class="logo" href="https://www.uis.no/en"><img src="/assets/icons/uis.png" alt="University of Stavanger logo"/></a><div><h3>PhD in Physics</h3><a href="https://www.uis.no/en">University of Stavanger</a><p>Thesis: <a href="/assets/files/phd_thesis/main.pdf"><em>Cutting Edge Data Analysis for Gravitational Wave Detection with LISA</em></a>, on Gaussian-process-accelerated Bayesian inference and reconstruction of primordial curvature perturbations from scalar-induced gravitational waves. Supervisors: Germano Nardini and Anders Tranberg.</p></div><time>2021–2025</time></article><article class="entry"><a class="logo" href="https://www.rwth-aachen.de"><img src="/assets/icons/rwth_small.png" alt="RWTH Aachen logo"/></a><div><h3>BSc and MSc in Physics</h3><a href="https://www.rwth-aachen.de">RWTH Aachen University</a><p>Astroparticle physics and cosmology; Gaussian-process acceleration of expensive Bayesian inference. MSc grade 1.3 (approximately 3.7/4.0 GPA); BSc grade 1.7 (approximately 3.3/4.0 GPA).</p></div><time>2015–2020</time></article><article class="entry"><a class="logo" href="https://phelma.grenoble-inp.fr/en"><img src="/assets/icons/phelma.png" alt="Grenoble INP – Phelma logo"/></a><div><h3>Erasmus exchange</h3><a href="https://phelma.grenoble-inp.fr/en">Grenoble INP – Phelma</a><p>Exchange during the MSc, specialising in nuclear engineering.</p></div><time>2019–2020</time></article></section><section><span class="eyebrow">Grants</span><article class="entry"><a class="logo" href="https://kbfi.ee/en/"><img src="/assets/icons/kbfi.svg" alt="KBFI logo"/></a><div><h3>KOHTO44 postdoctoral grant</h3><a href="https://kbfi.ee/en/">KBFI / NICPB, Tallinn</a><p>Funds my postdoctoral research at KBFI / NICPB.</p></div><time>2026–present</time></article></section>
+      <section><span class="eyebrow">Selected publications</span>{publications.map(p=><article class="publication"><time>{p.year}</time><div><a href={p.href}>{p.title}</a><span>{p.venue} · <a href={`https://arxiv.org/abs/${p.arxiv}`}>arXiv:{p.arxiv}</a></span></div></article>)}</section>
+      <section class="teaching"><span class="eyebrow">Teaching</span><p><strong>Numerical Methods</strong> and <strong>Electromagnetism &amp; Special Relativity</strong> — full bachelor-level courses at the University of Stavanger (2023–2024).</p><p><strong>Teaching assistant</strong> at RWTH Aachen University (2017–2019): optics, quantum physics, nuclear physics, data processing and statistics.</p><p><a href="/teaching/">Courses and lecture notes →</a></p></section><section><span class="eyebrow">Collaborations & service</span><p class="skills">LISA Consortium: LISA Cosmology Working Group and Data Distributed Processing Centre · European Pulsar Timing Array (2025–2026) · Referee for JCAP</p></section><section><span class="eyebrow">Methods & technologies</span><p class="skills">Bayesian inference · MCMC and nested sampling · Gaussian processes · active learning · uncertainty quantification · differentiable programming · numerical optimisation · stochastic simulation · time-series analysis · gravitational-wave data analysis · LLM agents and agent loops · on-premise LLM serving · PII de-identification · Python · JAX · NumPy · SciPy · scikit-learn · PyTorch · TensorFlow · C++ · FastAPI · REST APIs · SQL · Svelte · Docker · Keycloak/OIDC · FHIR/GDT · Git · Linux · CI/CD · SLURM · HPC and GPU computing</p></section>
     </div>
   </div>
 </BaseLayout>
 <style>
-  .document-grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.5rem;max-width:920px}.document-card{background:color-mix(in srgb,var(--paper) 74%,white);border:1px solid var(--line);display:flex;flex-direction:column;padding:1.25rem}.document-card__label{color:var(--signal);font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase}.document-card h2{font-family:var(--serif);font-size:1.35rem;font-weight:400;margin:.45rem 0}.document-card p{color:var(--ink-soft);font-size:.86rem;line-height:1.55;margin:0 0 1rem}.document-card .button{align-self:flex-start;margin-top:auto}.cv{display:grid;gap:clamp(2.5rem,5vw,5rem);grid-template-columns:220px 1fr;padding-top:2.75rem}.cv aside img{aspect-ratio:4/3;object-fit:cover;width:100%}.cv aside h2{font-family:var(--serif);font-size:1.7rem;font-weight:400;margin-bottom:.2rem}.cv aside p{color:var(--ink-soft)}.cv aside a{display:block;font-family:var(--mono);font-size:.66rem;margin:.55rem 0;text-transform:uppercase}.cv__main section{border-top:1px solid var(--line);padding:1.2rem 0 2.25rem}.entry{align-items:start;border-bottom:1px solid var(--line);display:grid;gap:1.1rem;grid-template-columns:52px 1fr auto;padding:1.15rem 0}.logo{align-items:center;background:white;border:1px solid var(--line);display:flex;height:46px;justify-content:center;padding:7px}.logo img{max-height:100%;object-fit:contain}.entry h3{font-family:var(--serif);font-size:1.45rem;font-weight:400;margin:0 0 .15rem}.entry div>a{font-size:.78rem}.entry p,.skills{color:var(--ink-soft);font-size:.92rem;line-height:1.6}.entry time,.publication time{font-family:var(--mono);font-size:.65rem}.publication{display:grid;gap:1rem;grid-template-columns:60px 1fr;padding:.8rem 0}.skills{font-size:.94rem}@media(max-width:700px){.document-grid,.cv{grid-template-columns:1fr}.cv aside{max-width:220px}.entry{grid-template-columns:45px 1fr}.entry time{grid-column:2}}
+  .document-grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.5rem;max-width:920px}.document-card{background:color-mix(in srgb,var(--paper) 74%,white);border:1px solid var(--line);display:flex;flex-direction:column;padding:1.25rem}.document-card__label{color:var(--signal);font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase}.document-card h2{font-family:var(--serif);font-size:1.35rem;font-weight:400;margin:.45rem 0}.document-card p{color:var(--ink-soft);font-size:.86rem;line-height:1.55;margin:0 0 1rem}.document-card .button{align-self:flex-start;margin-top:auto}.cv{display:grid;gap:clamp(2.5rem,5vw,5rem);grid-template-columns:220px 1fr;padding-top:2.75rem}.cv aside img{aspect-ratio:4/3;object-fit:cover;width:100%}.cv aside h2{font-family:var(--serif);font-size:1.7rem;font-weight:400;margin-bottom:.2rem}.cv aside p{color:var(--ink-soft)}.cv aside a{display:block;font-family:var(--mono);font-size:.66rem;margin:.55rem 0;text-transform:uppercase}.cv__main section{border-top:1px solid var(--line);padding:1.2rem 0 2.25rem}.entry{align-items:start;border-bottom:1px solid var(--line);display:grid;gap:1.1rem;grid-template-columns:52px 1fr auto;padding:1.15rem 0}.logo{align-items:center;background:white;border:1px solid var(--line);display:flex;height:46px;justify-content:center;padding:7px}.logo img{max-height:100%;object-fit:contain}.entry h3{font-family:var(--serif);font-size:1.45rem;font-weight:400;margin:0 0 .15rem}.entry div>a{font-size:.78rem}.entry p,.skills{color:var(--ink-soft);font-size:.92rem;line-height:1.6}.entry time,.publication time{font-family:var(--mono);font-size:.65rem}.publication{display:grid;gap:1rem;grid-template-columns:60px 1fr;padding:.8rem 0}.publication span{color:var(--ink-soft);display:block;font-size:.8rem;margin-top:.2rem}.teaching p{color:var(--ink-soft);font-size:.92rem;line-height:1.6;margin:.8rem 0}.teaching strong{color:var(--ink);font-weight:500}.skills{font-size:.94rem}@media(max-width:700px){.document-grid,.cv{grid-template-columns:1fr}.cv aside{max-width:220px}.entry{grid-template-columns:45px 1fr}.entry time{grid-column:2}}
 </style>

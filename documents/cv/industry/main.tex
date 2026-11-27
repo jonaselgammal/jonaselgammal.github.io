@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=15mm]{geometry}
+\usepackage{enumitem,titlesec,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[{\vspace{1pt}\titlerule[0.3pt]}]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\setlist[itemize]{leftmargin=14pt,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\footnotesize Updated November 2026}
+\newcommand{\role}[2]{\par\addvspace{3pt}\textbf{#1}\hfill{\small #2}\par}
+\newcommand{\contact}{\begingroup\small
+\textbf{Email}\quad\href{mailto:jonas.el.gammal@kbfi.ee}{jonas.el.gammal@kbfi.ee}\hfill Tallinn, Estonia\\[2pt]
+\textbf{Web}\quad\href{https://jonaselgammal.github.io}{jonaselgammal.github.io}\quad|\quad\href{https://github.com/jonaselgammal}{GitHub}\quad|\quad\href{https://www.linkedin.com/in/jelgammal/}{LinkedIn}\par\endgroup}
+\hypersetup{pdftitle={Jonas El Gammal - Industry CV},pdfauthor={Jonas El Gammal},pdfkeywords={Python, machine learning, data science, CTO, Bayesian inference, AI agents, software engineering}}
+\begin{document}
+\raggedright
+\setlength{\emergencystretch}{2em}
+\fontsize{9.5}{10.5}\selectfont
+{\LARGE\bfseries Jonas El Gammal}\\[4pt]
+Technical founder | Applied ML \& data systems | Quantitative researcher\\[4pt]
+\contact
+\section{Profile}
+Technical founder and quantitative researcher. As co-founder and CTO of Bright Interface GmbH, I lead product, architecture and engineering for privacy-preserving software for medical practices in Germany. I combine hands-on Python and ML development with a research background in Bayesian inference, numerical modelling and validation.
+\section{Selected technical impact}
+\begin{itemize}
+\item Architected and built the first Bright Interface product suite for GP practices: an assistant working over the patient record, an ambient consultation scribe, document OCR and classification, and a voice agent for appointment booking.
+\item Designed a privacy-first architecture in which patient data stays inside the practice: on-premise LLM inference, a German PII/PHI de-identification engine with an encrypted re-identification vault, OIDC authentication and FHIR/GDT integration with practice-management systems.
+\item Delivered simulation workflows, code-quality assurance and computational-statistics methods for LISA, an ESA-led space mission with NASA participation.
+\item Built and maintained open-source Python/JAX packages for surrogate inference, differentiable modelling, population simulation and sampler interoperability.
+\item Built tool-using AI agents and agent loops with structured plans, validation, traceable execution and bounded repair.
+\end{itemize}
+\section{Experience}
+\role{Co-founder, Managing Director \& CTO, Bright Interface GmbH}{2026--present}
+Lead product and technical strategy, system architecture, engineering quality, data integration and applied AI for an integrated software platform for medical practices.
+\role{Postdoctoral Researcher, KBFI / NICPB, Tallinn}{2026--present}
+Funded by the KOHTO44 grant. Develop scalable Bayesian-inference and machine-learning methods, and the research software behind them, for gravitational-wave data analysis.
+\role{Postdoctoral Researcher, University of Insubria}{2025--2026}
+Built GPU-accelerated, differentiable inference software for large time-series datasets in an international collaboration.
+\role{Visiting Researcher, CERN}{2024}
+Built and validated statistical software for reconstructing weak signals in simulated LISA data.
+\section{Selected projects}
+\textbf{GPry:} Gaussian-process surrogates, active learning, failure classification and parallel acquisition for expensive Bayesian inference.
+
+\textbf{SIGWAY:} Modular JAX framework connecting physical models, numerical integration and Bayesian reconstruction.
+
+\textbf{fastropop:} Reproducible simulations of black-hole populations, spectra and sky maps.
+
+\textbf{Graphsmith:} Experimental typed graph planning, compilation, validation and local repair.
+\section{Methods and technology}
+\textbf{Methods:} Bayesian inference, Gaussian processes, active learning, uncertainty quantification, Monte Carlo, numerical optimisation, simulation, MCMC, nested sampling and differentiable programming.
+
+\textbf{AI:} LLM agents, tool use, agent loops, multi-agent workflows, structured outputs, prompt and context design, on-premise LLM serving (vLLM), speech-to-text, PII de-identification, validation, tracing and evaluation.
+
+\textbf{Engineering:} Python, JAX, NumPy, SciPy, scikit-learn, PyTorch, TensorFlow, C++; FastAPI, REST APIs, SQL, Svelte, Docker, Keycloak/OIDC, FHIR/GDT, Git, Linux, CI/CD, HPC/GPU computing, testing and documentation.
+\section{Education}
+\role{PhD in Physics, University of Stavanger}{2021--2025}
+Developed Bayesian inference and primordial-spectrum reconstruction methods for LISA; taught Numerical Methods and Electromagnetism.
+\role{MSc and BSc in Physics, RWTH Aachen University}{2015--2020}
+MSc specialisation in astroparticle physics and cosmology; thesis on Gaussian-process acceleration of Bayesian inference. BSc in Physics.\\
+\textbf{Publications:} four peer-reviewed papers (\textit{Physical Review Letters}, \textit{Physical Review D}, 2$\times$ \textit{JCAP}) on Bayesian inference and gravitational-wave data analysis; full list in the academic CV.\\
+\textbf{Languages:} German (native), English (near-native), French (B2/C1).
+\end{document}
+

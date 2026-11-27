@@ -1,29 +1,9 @@
 ---
-const nav = [
-  ['/research/', 'Research'],
-  ['/projects/', 'Projects'],
-  ['/software/', 'Software'],
-  ['/lab/', 'Lab'],
-  ['/resources/', 'Resources'],
-  ['/resume/', 'CV'],
-];
+const de=Astro.url.pathname.startsWith('/de');
+const nav=de?[['/de/projects/','Projekte'],['/research/','Forschung (EN)'],['/software/','Software (EN)'],['/lab/','Lab (EN)'],['/resources/','Ressourcen (EN)'],['/de/resume/','Lebenslauf']]:[['/projects/','Projects'],['/research/','Research'],['/software/','Software'],['/lab/','Lab'],['/resources/','Resources'],['/resume/','CV']];
+const path=Astro.url.pathname;
+const other=de?path.replace(/^\/de/,'')||'/':['/','/projects/','/resume/'].includes(path)?`/de${path}`:'/de/';
 ---
-<header class="header">
-  <div class="shell header__inner">
-    <a class="header__brand" href="/"><span>JEG</span><b>Jonas El Gammal</b></a>
-    <nav aria-label="Main navigation">
-      {nav.map(([url,label]) => <a href={url}>{label}</a>)}
-    </nav>
-  </div>
-</header>
-<style>
-  .header{background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:10}
-  .header__inner{align-items:center;display:flex;height:74px;justify-content:space-between}
-  .header__brand{align-items:center;display:flex;gap:.7rem;text-decoration:none}
-  .header__brand span{border:1px solid var(--ink);font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;padding:.45rem}
-  .header__brand b{font-size:.86rem;font-weight:600}
-  nav{display:flex;gap:clamp(.8rem,2.2vw,2rem)}
-  nav a{font-family:var(--mono);font-size:.7rem;text-decoration:none;text-transform:uppercase}
-  nav a:hover{color:var(--signal)}
-  @media(max-width:700px){.header__brand b{display:none}.header__inner{height:auto;padding-block:16px}nav{gap:.75rem;overflow-x:auto}nav a{font-size:.62rem}}
-</style>
+<header><div class="shell header-inner"><a class="brand" href={de?'/de/':'/'}>Jonas El Gammal</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label={de?'Hauptnavigation':'Main navigation'}>{nav.map(([url,label])=><a href={url} aria-current={path===url?'page':undefined}>{label}</a>)}<a class="language" href={other} lang={de?'en':'de'}>{de?'EN':'DE'}</a></nav></div></header>
+<script>const menu=document.querySelector<HTMLButtonElement>('.menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));document.getElementById('navigation')?.classList.toggle('open',open);});</script>
+<style>header{position:relative;z-index:10}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;min-height:88px}.brand{font-weight:600;text-decoration:none;white-space:nowrap}nav{display:flex;align-items:center;gap:1.5rem}nav a{font-size:.875rem;text-decoration:none}nav a:hover,nav a[aria-current]{text-decoration:underline}.language{border-left:1px solid var(--line);padding-left:1rem}.menu{display:none}@media(max-width:800px){.header-inner{flex-wrap:wrap;gap:0;min-height:74px;padding-block:1.2rem}.menu{display:block;border:0;background:none;color:var(--ink);padding:.5rem}nav{display:none;width:100%;padding-top:1.5rem;flex-wrap:wrap;gap:1.2rem}nav.open{display:flex}}</style>
